@@ -1,4 +1,6 @@
-require('dotenv').config({ path: '../../.env' });
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '..', '..', '.env') });
+
 const express = require('express');
 const cors = require('cors');
 const { GoogleGenAI } = require('@google/genai');
@@ -8,6 +10,8 @@ const PORT = 3001;
 
 app.use(cors());
 app.use(express.json());
+
+console.log('API KEY loaded:', process.env.GEMINI_API_KEY ? 'YES' : 'NO');
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
@@ -21,8 +25,8 @@ function detectMode(message) {
 
 async function callGemini(systemPrompt, userMessage) {
   const response = await ai.models.generateContent({
-    model: 'gemini-2.0-flash',
-    contents: [{ role: 'user', parts: [{ text: userMessage }] }],
+    model: 'gemini-1.5-flash',
+    contents: userMessage,
     config: { systemInstruction: systemPrompt }
   });
   return response.text;
@@ -56,7 +60,7 @@ app.post('/api/aiden/chat', async (req, res) => {
     }
     res.json({ mode, response, spec });
   } catch (error) {
-    console.error('AIDEN error:', error);
+    console.error('AIDEN error:', error.message);
     res.status(500).json({ error: error.message });
   }
 });
