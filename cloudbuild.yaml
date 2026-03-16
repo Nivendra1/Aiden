@@ -1,0 +1,40 @@
+steps:
+# 1. Install Backend Dependencies
+- name: 'node:18'
+  entrypoint: npm
+  args: ['install']
+  dir: 'backend'
+
+# 2. Build Frontend
+- name: 'node:18'
+  entrypoint: npm
+  args: ['install']
+  dir: 'frontend'
+- name: 'node:18'
+  entrypoint: npm
+  args: ['run', 'build']
+  dir: 'frontend'
+
+# 3. Deploy Backend to Cloud Run
+- name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+  entrypoint: gcloud
+  args:
+  - 'run'
+  - 'deploy'
+  - 'aiden-backend'
+  - '--source=backend'
+  - '--region=us-central1'
+  - '--allow-unauthenticated'
+  - '--set-env-vars=GEMINI_API_KEY=$_GEMINI_API_KEY'
+
+# 4. Deploy Frontend to Firebase (Optional/Placeholder)
+# Note: Requires FIREBASE_TOKEN in secrets or CI service account
+- name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+  entrypoint: 'bash'
+  args: ['-c', 'echo "Frontend build successfully verified. Manual Firebase sync recommended for custom domains."']
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+
+substitutions:
+  _GEMINI_API_KEY: "replace-with-secret-manager-ref-if-possible"
