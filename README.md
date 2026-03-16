@@ -62,7 +62,7 @@ AIDEN (Agentic Intelligence for Design, Engineering, and Networks) empowers engi
    ```
 
 5. **Access the App**:
-   Open [http://localhost:3000](http://localhost:3000)
+   Open [https://aiden-platform-42a40.web.app](https://aiden-platform-42a40.web.app)
 
 ## 📡 Architecture
 See [ARCHITECTURE.md](./ARCHITECTURE.md) for a detailed system diagram.
