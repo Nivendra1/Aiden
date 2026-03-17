@@ -30,12 +30,12 @@ const AVAILABLE_COMPONENTS = [
 // AIDEN-V12-SERVERLESS-CONFIG
 const firebaseConfig = {
   projectId: "aiden-platform-42a40",
-  appId: "1:956551539532:web:6e184136e0789781878d6b", // Minimal fallback
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID || "not-configured",
 };
 
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApps()[0];
 const db = getFirestore(app);
-const genAI = new GoogleGenerativeAI("AIzaSyDt6nSHdMQDpP5S50dJrnX4lZbulf5N47I");
+const genAI = new GoogleGenerativeAI(process.env.NEXT_PUBLIC_GEMINI_API_KEY || "");
 
 // AIDEN-V13-DEPLOYMENT-VERIFIER
 
