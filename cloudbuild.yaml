@@ -7,12 +7,12 @@ steps:
 
 # 2. Build Frontend
 - name: 'node:18'
-  entrypoint: npm
-  args: ['install']
-  dir: 'frontend'
-- name: 'node:18'
-  entrypoint: npm
-  args: ['run', 'build']
+  entrypoint: 'bash'
+  args: 
+    - '-c'
+    - |
+      npm install
+      NEXT_PUBLIC_GEMINI_API_KEY=$_GEMINI_API_KEY NEXT_PUBLIC_FIREBASE_APP_ID=$_FIREBASE_APP_ID npm run build
   dir: 'frontend'
 
 # 3. Deploy Backend to Cloud Run
@@ -38,3 +38,4 @@ options:
 
 substitutions:
   _GEMINI_API_KEY: "replace-with-secret-manager-ref-if-possible"
+  _FIREBASE_APP_ID: "replace-with-your-app-id"
